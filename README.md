@@ -40,18 +40,20 @@ Open two terminals from the project root.
 
 **Terminal 1 — API and local D1**
 
+Before starting the Worker, create `backend/.dev.vars` with a private local JWT key at least 32 characters long. From the project root, run:
+
+```powershell
+node -e "require('node:fs').writeFileSync('backend/.dev.vars', 'JWT_SECRET=' + require('node:crypto').randomBytes(32).toString('base64url') + '\n')"
+```
+
+Then start the API and local database:
+
 ```powershell
 cd backend
 npm ci
 npm run migrate:local
 npm run seed:local
 npx wrangler dev --port 8787
-```
-
-Before starting the API, create `backend/.dev.vars` with a private local JWT key at least 32 characters long. For example, from the project root:
-
-```powershell
-node -e "require('node:fs').writeFileSync('backend/.dev.vars', 'JWT_SECRET=' + require('node:crypto').randomBytes(32).toString('base64url') + '\n')"
 ```
 
 **Terminal 2 — web application**
