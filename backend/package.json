@@ -1,0 +1,22 @@
+{
+  "name": "agricare-backend",
+  "version": "1.0.0",
+  "description": "AgriCare Cloudflare Worker API with D1 and R2 bindings",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "migrate:local": "wrangler d1 execute agricare-db --local --file=./migrations/0001_initial_schema.sql",
+    "seed:local": "wrangler d1 execute agricare-db --local --file=./migrations/0002_seed_demo_data.sql",
+    "migrate:remote": "wrangler d1 execute agricare-db --remote --file=./migrations/0001_initial_schema.sql"
+  },
+  "dependencies": {
+    "hono": "^4.7.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250224.0",
+    "typescript": "^5.7.3",
+    "wrangler": "^3.114.0"
+  }
+}
+

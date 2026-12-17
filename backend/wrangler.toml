@@ -1,0 +1,19 @@
+name = "agricare-api"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ENVIRONMENT = "production"
+
+# Cloudflare D1 Serverless SQLite Database Binding
+[[d1_databases]]
+binding = "DB"
+database_name = "agricare-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# Cloudflare R2 S3-Compatible Private Storage Binding (Optional until activated in Cloudflare dashboard)
+# [[r2_buckets]]
+# binding = "BUCKET"
+# bucket_name = "agricare-crop-images"
+
